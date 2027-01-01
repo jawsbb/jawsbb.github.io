@@ -1,64 +1,140 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jules Koehler · Ingénieur IA</title><meta name="description" content="30+ systèmes déployés, 8 agents en production. Les réalisations de Jules Koehler, ingénieur IA.">
-<meta property="og:title" content="Jules Koehler · Ingénieur IA"><meta property="og:description" content="30+ systèmes déployés, 8 agents en production. Les réalisations de Jules Koehler, ingénieur IA."><meta property="og:image" content="https://jawsbb.github.io/photo.png">
+<meta property="og:title" content="Jules Koehler · Ingénieur IA"><meta property="og:description" content="30+ systèmes déployés, 8 agents en production. Les réalisations de Jules Koehler, ingénieur IA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2334d399'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:G;src:url(./geist-latin-400-normal.woff2);font-weight:400}
 @font-face{font-family:G;src:url(./geist-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(./geist-latin-600-normal.woff2);font-weight:600}
 @font-face{font-family:G;src:url(./geist-latin-700-normal.woff2);font-weight:700}
 @font-face{font-family:M;src:url(./jetbrains-mono-latin-400-normal.woff2)}
-:root{--bg:#f7f6f2;--card:#fff;--ink:#16181d;--mut:#5d626d;--line:#e3e1da;--acc:#1f5c4a}
-@media(prefers-color-scheme:dark){:root{--bg:#111316;--card:#191c21;--ink:#eceae4;--mut:#a2a7b0;--line:#2b2f36;--acc:#6fcfad}}
+:root{--bg:#09090b;--card:#0e0e11;--soft:#18181b;--ink:#fafafa;--mut:#a1a1aa;--line:#27272a;--acc:#34d399;--warn:#fbbf24;--dot:#ffffff14;--r:14px}
+@media(prefers-color-scheme:light){:root{--bg:#fff;--card:#fff;--soft:#f4f4f5;--ink:#09090b;--mut:#63636b;--line:#e4e4e7;--acc:#047857;--warn:#b45309;--dot:#00000012}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.6 G,system-ui,sans-serif}
-.wrap{max-width:780px;margin:0 auto;padding:40px 22px 60px}
-a{color:var(--acc)}
-.lang{display:flex;justify-content:flex-end;font:13px M,monospace;margin-bottom:28px}
-header{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
-header img{width:104px;height:104px;border-radius:50%;object-fit:cover}
-h1{font-size:34px;line-height:1.15}
-.role{color:var(--mut)}
-.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font:14px M,monospace}
-.intro{margin:26px 0;font-size:19px}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:44px}
-.num{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.num b{display:block;font-size:23px;white-space:nowrap;color:var(--acc)}
-.num span{font-size:14px;color:var(--mut)}
-h2{font:400 13px M,monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin:44px 0 14px}
-article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:16px}
-h3{font-size:21px;line-height:1.3;margin-bottom:4px}
-.tag{font:12.5px M,monospace;color:var(--mut);margin-bottom:14px}
-dt{font-weight:700;font-size:14px;margin-top:12px}
-dd{color:var(--ink)}
-footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--mut);font-size:14px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-block;padding:10px 18px;border-radius:10px;border:1px solid var(--acc);text-decoration:none;font-weight:500;font-size:15px}
-.btn.main{background:var(--acc);color:var(--bg)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 22px;margin:24px 0;padding:16px 0;border-block:1px solid var(--line);font-size:15px}
-.facts b{display:block;font:400 11.5px M,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
-.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px;font:12.5px M,monospace}
-.flow span{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
-.flow i{font-style:normal;color:var(--acc)}
-.bars{margin-top:8px;font:12.5px M,monospace}
-.bar{display:grid;grid-template-columns:130px 1fr 48px;gap:10px;align-items:center;margin:4px 0}
-.bar em{font-style:normal;display:block;height:10px;border-radius:5px;background:var(--acc)}
-.bar.off em{opacity:.35}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.grid article{margin:0;padding:18px}
-.grid h3{font-size:17px}
-.grid p{font-size:14.5px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 G,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:9;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px;font-size:14px}
+nav .brand{font-weight:600;margin-right:auto;white-space:nowrap}
+nav a.m{color:var(--mut)}
+nav a:hover{color:var(--ink)}
+nav .lang{border:1px solid var(--line);border-radius:8px;padding:3px 10px;font:12px M,monospace}
+@media(max-width:680px){nav a.m{display:none}}
+.hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:76px 0 56px}
+.hero:before{content:"";position:absolute;inset:0 -20px;z-index:-1;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 72%);mask:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 72%)}
+.hero>*{min-width:0}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:44px 0 36px}}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--mut)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+h1{font-size:clamp(36px,5.4vw,58px);line-height:1.06;letter-spacing:-.035em;font-weight:700;margin:20px 0 18px}
+h1 em{font-style:normal;color:var(--mut)}
+.lead{font-size:18px;color:var(--mut);max-width:34em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px}
+.btn:hover{background:var(--soft)}
+.btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.main:hover{opacity:.88}
+.trace{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 70px -40px color-mix(in srgb,var(--acc) 55%,transparent);font:12.5px/1.5 M,monospace}
+.trace header{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);color:var(--mut)}
+.trace ol{list-style:none;padding:8px 14px 14px}
+.trace li{position:relative;display:grid;grid-template-columns:18px 1fr;gap:8px;padding:8px 0;animation:in .45s ease both}
+.trace li:before{content:"";position:absolute;left:5px;top:24px;bottom:-9px;width:1px;background:var(--line)}
+.trace li:last-child:before{display:none}
+.trace li>i{width:11px;height:11px;margin-top:4px;border-radius:50%;border:2px solid var(--acc);background:var(--card)}
+.trace li.wait>i{border-color:var(--warn);animation:pulse 1.6s infinite}
+.trace b{font-weight:400;display:block}
+.trace small{color:var(--mut);font-size:11.5px;display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--warn) 22%,transparent)}}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.facts,.nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.facts>div,.nums>div{padding:18px 20px;border-right:1px solid var(--line)}
+.facts>div:last-child,.nums>div:last-child{border-right:0}
+.nums b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.nums span{font-size:13.5px;color:var(--mut);line-height:1.4;display:block}
+.facts{margin-top:12px;font-size:14px}
+.facts b{display:block;font:400 11px M,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-bottom:3px}
+@media(max-width:760px){.facts,.nums{grid-template-columns:1fr 1fr}.facts>div,.nums>div{border-bottom:1px solid var(--line)}.facts>div:nth-child(2n),.nums>div:nth-child(2n){border-right:0}.facts>div:nth-child(n+3),.nums>div:nth-child(n+3){border-bottom:0}.nums b{font-size:24px}}
+h2{font-size:30px;letter-spacing:-.025em;font-weight:600;margin:84px 0 24px;scroll-margin-top:76px}
+article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.case{display:grid;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.case>*{min-width:0}
+.case .txt{padding:28px}
+.case .vis{display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:28px;background:var(--soft);border-left:1px solid var(--line)}
+.case:nth-of-type(even) .vis{order:-1;border-left:0;border-right:1px solid var(--line)}
+@media(max-width:860px){.case{grid-template-columns:1fr}.case .vis,.case:nth-of-type(even) .vis{order:-1;border:0;border-bottom:1px solid var(--line);padding:22px}.case .txt{padding:22px}}
+h3{font-size:21px;line-height:1.3;letter-spacing:-.015em;font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.badges span{font:11.5px M,monospace;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+dt{font-weight:600;font-size:13.5px;margin-top:14px}
+dd{color:var(--mut);font-size:15px}
+.more{display:inline-block;margin-top:16px;font-size:14px;font-weight:500;border-bottom:1px solid var(--line)}
+.more:hover{border-color:var(--ink)}
+.flow{list-style:none;display:flex;flex-direction:column;align-items:center;font:13px M,monospace}
+.flow li{width:100%;max-width:300px;text-align:center;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px}
+.flow li.hl{border-color:var(--acc)}
+.flow li.wait{border-color:var(--warn);border-style:dashed}
+.flow li+li{margin-top:22px;position:relative}
+.flow li+li:before{content:"↓";position:absolute;top:-22px;left:0;right:0;color:var(--mut);line-height:22px}
+.shops{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.shops i{aspect-ratio:1;border:1px solid var(--line);border-radius:7px;background:var(--card)}
+.link{height:26px;width:1px;background:var(--line);margin:0 auto}
+.hub{align-self:center;border:1px solid var(--acc);background:var(--card);border-radius:10px;padding:9px 16px;font:13px M,monospace}
+.big{text-align:center;font-size:clamp(34px,5vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1.1;margin-top:26px}
+.big s{color:var(--mut);text-decoration-thickness:2px}
+.cap{text-align:center;font:11.5px M,monospace;color:var(--mut);margin-top:12px}
+svg.plan{width:100%;height:auto;font:10px M,monospace}
+svg.plan .wall{fill:none;stroke:var(--mut);stroke-width:2}
+svg.plan .way{fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:10 6;animation:dash 1.2s linear infinite}
+.bars{font:12.5px M,monospace}
+.bar{display:grid;grid-template-columns:90px 1fr 44px;gap:10px;align-items:center;margin:12px 0}
+.bar>div{height:10px;border-radius:5px;background:var(--line)}
+.bar em{display:block;height:10px;border-radius:5px;background:var(--acc)}
+.bar.off em{background:var(--mut);opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid article{display:flex;flex-direction:column;padding:20px;transition:border-color .2s,transform .2s}
+.grid article:hover{border-color:var(--mut);transform:translateY(-2px)}
+.grid h3{font-size:16px}
+.grid h3 a:after{content:" ↗";color:var(--mut)}
+.grid p{font-size:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.two h2{margin-top:84px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr;gap:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
 .list{list-style:none}
-.list li{margin-bottom:10px}
-.list small{display:block;color:var(--mut);font-size:14px}
-</style></head><body><div class="wrap">
-<div class="lang"><a href="en/">English</a></div>
-<header><img src="photo.png" alt="Jules Koehler"><div><h1>Jules Koehler</h1><div class="role">Ingénieur IA · Forward Deployed Engineer</div>
-<div class="links"><a href="mailto:jules@levelups.fr">jules@levelups.fr</a><a href="https://www.linkedin.com/in/jules-koehler">LinkedIn</a><a href="https://github.com/jawsbb">GitHub</a></div></div></header>
-<p class="intro">Je construis des agents IA avec les équipes qui s’en servent, je les mets en production et je les surveille.</p><div class="cta"><a class="btn main" href="mailto:jules@levelups.fr">M’écrire</a><a class="btn" href="Jules-Koehler-CV-FR.pdf">Télécharger mon CV</a></div><div class="facts"><div><b>Je cherche</b>Forward Deployed, AI ou Solutions Engineer</div><div><b>Disponibilité</b>Sous 1 mois (préavis)</div><div><b>Lieu</b>Nancy · télétravail ou Paris</div><div><b>Langues</b>Français natif · anglais professionnel</div></div><div class="nums"><div class="num"><b>30+</b><span>systèmes déployés chez des clients</span></div><div class="num"><b>8</b><span>agents en production 24 h/24</span></div><div class="num"><b>24 h → 2 min</b><span>temps de réponse client (e-commerce)</span></div><div class="num"><b>1 000+</b><span>utilisateurs sur mon SaaS Fabrik</span></div></div>
-<h2>Réalisations</h2><article><h3>Un agent immobilier sur WhatsApp, SMS et voix</h3><div class="tag">Agence immobilière · LLM + outils · Twilio · CRM</div><div class="flow"><span>Appels, WhatsApp, SMS</span><i>→</i><span>Agent</span><i>→</i><span>CRM et rapprochement</span><i>→</i><span>SMS préparé</span><i>→</i><span>Validation humaine</span></div><dl><dt>Le besoin</dt><dd>Suivre les contacts et rapprocher les acheteurs des biens sans ressaisie.</dd><dt>Ce que j’ai construit</dt><dd>Un agent en service qui résume les appels dans le CRM, rapproche les acheteurs des annonces et prépare les SMS, que l’équipe valide avant envoi.</dd><dt>Ce qui le rend fiable</dt><dd>Les comportements validés sont figés : une règle ne change qu’avec une confirmation explicite. La version déployée est vérifiée à chaque démarrage, et des scénarios de recette sont testés avant livraison.</dd><dt>Ce qui a cassé</dt><dd>Un rapprochement a échoué sans bruit : deux champs manquaient dans une liste autorisée. Depuis, je conçois la surveillance autour des pannes silencieuses.</dd></dl></article><article><h3>Service client IA sur 8 boutiques en ligne</h3><div class="tag">Groupe e-commerce · Shopify</div><div class="flow"><span>8 boutiques</span><i>→</i><span>Un seul point d’entrée, assisté par IA</span><i>→</i><span>Réponse au client</span></div><dl><dt>Le besoin</dt><dd>Répondre plus vite aux clients sur plusieurs boutiques.</dd><dt>Ce que j’ai construit</dt><dd>Un service client unique pour les 8 boutiques, assisté par IA.</dd><dt>Résultat</dt><dd>Temps de réponse passé de 24 h à 2 min.</dd></dl></article><article><h3>Fabrik : un SaaS de plans d’évacuation</h3><div class="tag">Mon produit · API · éditeur visuel · PDF · cloud</div><div class="flow"><span>Éditeur visuel</span><i>→</i><span>API</span><i>→</i><span>Export PDF ISO 7010</span></div><dl><dt>Le besoin</dt><dd>Créer des plans d’évacuation conformes ISO 7010 sans logiciel lourd.</dd><dt>Ce que j’ai construit</dt><dd>Le produit complet, de zéro : API, intégrations, éditeur visuel, export PDF, déploiement.</dd><dt>Prototype IA</dt><dd>Du plan d’architecte au plan d’évacuation modifiable : changements annulables, itinéraires recalculés, accès MCP, plafond de dépense et comparaison de modèles contre une référence.</dd><dt>Résultat</dt><dd>1 000+ utilisateurs, 10 000+ plans créés, rentable sans levée de fonds.</dd></dl><p style="margin-top:14px"><a href="https://fabrik.so">fabrik.so →</a></p></article><article><h3>docs-rag-evals : mesurer avant de choisir</h3><div class="tag">RAG · Postgres + pgvector · évaluations en CI · MCP</div><div class="bars"><div class="bar"><span>Vectorielle</span><div><em style="width:92%"></em></div><span>0,922</span></div><div class="bar off"><span>Hybride</span><div><em style="width:81%"></em></div><span>0,812</span></div><div class="bar off"><span>Mots-clés</span><div><em style="width:59%"></em></div><span>0,594</span></div></div><dl><dt>Le test</dt><dd>Recherche dans la documentation Supabase (239 pages), notée sur 70 questions de référence. Barres : part des bonnes pages trouvées dans les 5 premiers résultats.</dd><dt>La décision</dt><dd>La recherche hybride, souvent conseillée, faisait moins bien : je livre la version vectorielle. Avec reclassement, +0,008 pour environ 1 s de plus : écarté.</dd><dt>Le garde-fou</dt><dd>Un test de non-régression tourne à chaque envoi de code.</dd></dl><p style="margin-top:14px"><a href="https://github.com/jawsbb/docs-rag-evals">Voir le code →</a></p></article>
-<h2>Autres projets</h2><div class="grid"><article><h3><a href="https://github.com/jawsbb/ple-claude-code-harness">ple-harness</a></h3><div class="tag">Agent · MCP · bac à sable</div><p>Harnais Claude Code pour un concours Kaggle d’ingénierie : outils intégrés retirés, garde anti-triche, budget de temps et reprises.</p></article><article><h3><a href="https://github.com/jawsbb/agentguard">AgentGuard</a></h3><div class="tag">Fiabilité · Python</div><p>Points de reprise, détection de boucles et de coûts anormaux, retour arrière, nouvelles tentatives.</p></article><article><h3><a href="https://github.com/jawsbb/cache-rules">cache-rules</a></h3><div class="tag">CLI · plugin Claude Code</div><p>Mesure le taux de cache réel et le coût à partir des historiques locaux.</p></article><article><h3><a href="https://github.com/jawsbb/optivision">optivision</a></h3><div class="tag">Vision · Gemini · Python</div><p>Détection d’objets sans entraînement : on nomme l’objet, on reçoit les cadres.</p></article><article><h3><a href="https://github.com/jawsbb/vocali">Vocali</a></h3><div class="tag">macOS · Windows · dictée</div><p>Portage Windows d’une application open source de dictée (FreeFlow, de Zach Latta).</p></article><article><h3><a href="https://github.com/jawsbb/FrameSight">FrameSight</a></h3><div class="tag">Rust · application de bureau · OCR</div><p>Lit l’écran d’un jeu et affiche le prix des objets, sans modifier le jeu.</p></article></div>
-<h2>Ma façon de travailler</h2><article><p>Cadrage avec les équipes métier, critère de réussite mesurable, outil le plus simple possible, validation humaine là où une erreur coûte cher, puis suivi en production.</p></article>
-<h2>Parcours</h2><article><ul class="list"><li><b>Cofondateur et ingénieur IA, Level Up</b><small>Depuis 2023 · 30+ PME auditées, jusqu’à 40 h par semaine automatisées chez un client</small></li><li><b>Cofondateur, Fabrik</b><small>Depuis 2026 · SaaS de plans d’évacuation</small></li><li><b>ICN Business School</b><small>2022-2024 · double diplôme : Master en Management + MSc Stratégie Marketing</small></li><li><b>Harvard Online</b><small>Technology Entrepreneurship: Lab to Market</small></li></ul></article>
-<h2>Compétences</h2><article><ul class="list"><li><b>IA</b><small>Agents, appel d’outils, MCP, RAG, évaluations, mise en cache des prompts</small></li><li><b>Développement</b><small>Python, TypeScript, API, Postgres, Docker, CI/CD</small></li><li><b>Chez le client</b><small>Cadrage, cartographie des processus, argumentaire pour la direction, RGPD</small></li><li><b>Certificats Anthropic</b><small>Building with the Claude API · Claude Code 101 · Claude Code in Action · AI Capabilities and Limitations · Introduction to Subagents</small></li></ul></article>
-<h2>Contact</h2><article><p>Un poste où il faut passer du besoin client à un agent en production ? Écrivez-moi.</p><div class="cta"><a class="btn main" href="mailto:jules@levelups.fr">M’écrire</a><a class="btn" href="Jules-Koehler-CV-FR.pdf">Télécharger mon CV</a></div></article>
-<footer>Les clients ne sont pas nommés.</footer></div></body></html>
+.list li{padding:15px 20px;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list b{font-weight:600;font-size:15px}
+.list small{display:block;color:var(--mut);font-size:13.5px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;list-style:none}
+.steps li{border-top:1px solid var(--line);padding-top:14px;font-size:14.5px}
+.steps li b{display:block;font:400 12px M,monospace;color:var(--acc);margin-bottom:6px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.end{margin-top:84px;text-align:center;padding:52px 22px;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px}
+.end h2{margin:0 0 8px}
+.end p{color:var(--mut)}
+.end .cta{justify-content:center}
+footer{padding:32px 0 48px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{margin-right:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto;transition:none!important}}
+</style></head><body>
+<nav><div class="wrap"><a class="brand" href="#">Jules Koehler</a><a class="m" href="#work">Réalisations</a><a class="m" href="#projects">Projets</a><a class="m" href="#about">Parcours</a><a class="lang" href="en/">English</a></div></nav>
+<main class="wrap">
+<section class="hero"><div><span class="pill"><i></i>Disponible sous 1 mois</span><h1>Des agents IA <em>qui tiennent en production.</em></h1><p class="lead">Je construis des agents IA avec les équipes qui s’en servent, je les mets en production et je les surveille.</p><div class="cta"><a class="btn main" href="mailto:jules@levelups.fr">M’écrire</a><a class="btn" href="Jules-Koehler-CV-FR.pdf">Télécharger mon CV</a></div></div><div class="trace"><header><span>agent immobilier · trace</span><span>données fictives</span></header><ol><li class="" style="animation-delay:0.25s"><i></i><div><b>Message reçu</b><small>WhatsApp · « Je cherche un T3 avec balcon, 180 000 € »</small></div></li><li class="" style="animation-delay:0.70s"><i></i><div><b>crm.retrouver_contact</b><small>fiche du contact retrouvée</small></div></li><li class="" style="animation-delay:1.15s"><i></i><div><b>annonces.rapprocher</b><small>3 biens correspondent</small></div></li><li class="" style="animation-delay:1.60s"><i></i><div><b>sms.preparer</b><small>brouillon prêt</small></div></li><li class="wait" style="animation-delay:2.05s"><i></i><div><b>Validation humaine</b><small>en attente de l’équipe avant envoi</small></div></li></ol></div></section>
+<div class="nums"><div><b>30+</b><span>systèmes déployés chez des clients</span></div><div><b>8</b><span>agents en production 24 h/24</span></div><div><b>24 h → 2 min</b><span>temps de réponse client (e-commerce)</span></div><div><b>1 000+</b><span>utilisateurs sur mon SaaS Fabrik</span></div></div><div class="facts"><div><b>Je cherche</b>Forward Deployed, AI ou Solutions Engineer</div><div><b>Disponibilité</b>Sous 1 mois (préavis)</div><div><b>Lieu</b>Nancy · télétravail ou Paris</div><div><b>Langues</b>Français natif · anglais professionnel</div></div>
+<h2 id="work">Réalisations</h2><article class="case"><div class="txt"><h3>Un agent immobilier sur WhatsApp, SMS et voix</h3><div class="badges"><span>Agence immobilière</span><span>LLM + outils</span><span>Twilio</span><span>CRM</span></div><dl><dt>Le besoin</dt><dd>Suivre les contacts et rapprocher les acheteurs des biens sans ressaisie.</dd><dt>Ce que j’ai construit</dt><dd>Un agent en service qui résume les appels dans le CRM, rapproche les acheteurs des annonces et prépare les SMS, que l’équipe valide avant envoi.</dd><dt>Ce qui le rend fiable</dt><dd>Les comportements validés sont figés : une règle ne change qu’avec une confirmation explicite. La version déployée est vérifiée à chaque démarrage, et des scénarios de recette sont testés avant livraison.</dd><dt>Ce qui a cassé</dt><dd>Un rapprochement a échoué sans bruit : deux champs manquaient dans une liste autorisée. Depuis, je conçois la surveillance autour des pannes silencieuses.</dd></dl></div><div class="vis"><ul class="flow"><li class="">Appels · WhatsApp · SMS</li><li class="hl">Agent LLM + outils</li><li class="">CRM et rapprochement</li><li class="">SMS préparé</li><li class="wait">Validation humaine</li></ul></div></article><article class="case"><div class="txt"><h3>Service client IA sur 8 boutiques en ligne</h3><div class="badges"><span>Groupe e-commerce</span><span>Shopify</span></div><dl><dt>Le besoin</dt><dd>Répondre plus vite aux clients sur plusieurs boutiques.</dd><dt>Ce que j’ai construit</dt><dd>Un service client unique pour les 8 boutiques, assisté par IA.</dd><dt>Résultat</dt><dd>Temps de réponse passé de 24 h à 2 min.</dd></dl></div><div class="vis"><div class="shops"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="link"></div><div class="hub">Service client assisté par IA</div><div class="big"><s>24 h</s> → 2 min</div><div class="cap">8 boutiques, un seul point d’entrée</div></div></article><article class="case"><div class="txt"><h3>Fabrik : un SaaS de plans d’évacuation</h3><div class="badges"><span>Mon produit</span><span>API</span><span>éditeur visuel</span><span>PDF</span><span>cloud</span></div><dl><dt>Le besoin</dt><dd>Créer des plans d’évacuation conformes ISO 7010 sans logiciel lourd.</dd><dt>Ce que j’ai construit</dt><dd>Le produit complet, de zéro : API, intégrations, éditeur visuel, export PDF, déploiement.</dd><dt>Prototype IA</dt><dd>Du plan d’architecte au plan d’évacuation modifiable : changements annulables, itinéraires recalculés, accès MCP, plafond de dépense et comparaison de modèles contre une référence.</dd><dt>Résultat</dt><dd>1 000+ utilisateurs, 10 000+ plans créés, rentable sans levée de fonds.</dd></dl><a class="more" href="https://fabrik.so">fabrik.so →</a></div><div class="vis"><svg class="plan" viewBox="0 0 340 220" role="img" aria-label="Plan d’évacuation (illustration)">
+<path class="wall" d="M10 20H330V200H215M185 200H10V20M10 90H80M110 90H200M230 90H330M130 20V90M240 20V90M10 140H80M110 140H250M280 140H330M170 140V200"/>
+<path class="way" d="M55 55L95 82V115H200V196"/><path class="way" d="M285 55L215 82V115H200"/>
+<circle cx="55" cy="55" r="6" fill="#ef4444"/><text x="66" y="52" fill="var(--ink)">Vous êtes ici</text>
+<rect x="178" y="200" width="44" height="17" rx="3" fill="#15803d"/><text x="200" y="212" fill="#fff" text-anchor="middle">SORTIE</text>
+<g transform="translate(290 150)"><rect width="24" height="28" rx="4" fill="#dc2626"/><rect x="8" y="9" width="8" height="15" rx="3" fill="#fff"/><path d="M12 9V5H18" stroke="#fff" stroke-width="2" fill="none"/></g>
+</svg><div class="cap">Plan d’évacuation (illustration)</div></div></article><article class="case"><div class="txt"><h3>docs-rag-evals : mesurer avant de choisir</h3><div class="badges"><span>RAG</span><span>Postgres + pgvector</span><span>évaluations en CI</span><span>MCP</span></div><dl><dt>Le test</dt><dd>Recherche dans la documentation Supabase (239 pages), notée sur 70 questions de référence.</dd><dt>La décision</dt><dd>La recherche hybride, souvent conseillée, faisait moins bien : je livre la version vectorielle. Avec reclassement, +0,008 pour environ 1 s de plus : écarté.</dd><dt>Le garde-fou</dt><dd>Un test de non-régression tourne à chaque envoi de code.</dd></dl><a class="more" href="https://github.com/jawsbb/docs-rag-evals">Voir le code →</a></div><div class="vis"><div class="bars"><div class="bar"><span>Vectorielle</span><div><em style="width:92%"></em></div><span>0,922</span></div><div class="bar off"><span>Hybride</span><div><em style="width:81%"></em></div><span>0,812</span></div><div class="bar off"><span>Mots-clés</span><div><em style="width:59%"></em></div><span>0,594</span></div></div><div class="cap">Bonnes pages dans les 5 premiers résultats</div></div></article>
+<h2 id="projects">Autres projets</h2><div class="grid"><article><h3><a href="https://github.com/jawsbb/ple-claude-code-harness">ple-harness</a></h3><div class="badges"><span>Agent</span><span>MCP</span><span>bac à sable</span></div><p>Harnais Claude Code pour un concours Kaggle d’ingénierie : outils intégrés retirés, garde anti-triche, budget de temps et reprises.</p></article><article><h3><a href="https://github.com/jawsbb/agentguard">AgentGuard</a></h3><div class="badges"><span>Fiabilité</span><span>Python</span></div><p>Points de reprise, détection de boucles et de coûts anormaux, retour arrière, nouvelles tentatives.</p></article><article><h3><a href="https://github.com/jawsbb/cache-rules">cache-rules</a></h3><div class="badges"><span>CLI</span><span>plugin Claude Code</span></div><p>Mesure le taux de cache réel et le coût à partir des historiques locaux.</p></article><article><h3><a href="https://github.com/jawsbb/optivision">optivision</a></h3><div class="badges"><span>Vision</span><span>Gemini</span><span>Python</span></div><p>Détection d’objets sans entraînement : on nomme l’objet, on reçoit les cadres.</p></article><article><h3><a href="https://github.com/jawsbb/vocali">Vocali</a></h3><div class="badges"><span>macOS</span><span>Windows</span><span>dictée</span></div><p>Portage Windows d’une application open source de dictée (FreeFlow, de Zach Latta).</p></article><article><h3><a href="https://github.com/jawsbb/FrameSight">FrameSight</a></h3><div class="badges"><span>Rust</span><span>application de bureau</span><span>OCR</span></div><p>Lit l’écran d’un jeu et affiche le prix des objets, sans modifier le jeu.</p></article></div>
+<h2>Ma façon de travailler</h2><ol class="steps"><li><b>01</b>Cadrer avec les équipes métier</li><li><b>02</b>Fixer un critère de réussite mesurable</li><li><b>03</b>Choisir l’outil le plus simple</li><li><b>04</b>Garder une validation humaine là où l’erreur coûte cher</li><li><b>05</b>Suivre en production</li></ol>
+<div class="two" id="about"><div><h2>Parcours</h2><article><ul class="list"><li><b>Cofondateur et ingénieur IA, Level Up</b><small>Depuis 2023 · 30+ PME auditées, jusqu’à 40 h par semaine automatisées chez un client</small></li><li><b>Cofondateur, Fabrik</b><small>Depuis 2026 · SaaS de plans d’évacuation</small></li><li><b>ICN Business School</b><small>2022-2024 · double diplôme : Master en Management + MSc Stratégie Marketing</small></li><li><b>Harvard Online</b><small>Technology Entrepreneurship: Lab to Market</small></li></ul></article></div><div><h2>Compétences</h2><article><ul class="list"><li><b>IA</b><small>Agents, appel d’outils, MCP, RAG, évaluations, mise en cache des prompts</small></li><li><b>Développement</b><small>Python, TypeScript, API, Postgres, Docker, CI/CD</small></li><li><b>Chez le client</b><small>Cadrage, cartographie des processus, argumentaire pour la direction, RGPD</small></li><li><b>Certificats Anthropic</b><small>Building with the Claude API · Claude Code 101 · Claude Code in Action · AI Capabilities and Limitations · Introduction to Subagents</small></li></ul></article></div></div>
+<article class="end"><h2>Contact</h2><p>Un poste où il faut passer du besoin client à un agent en production ? Écrivez-moi.</p><div class="cta"><a class="btn main" href="mailto:jules@levelups.fr">M’écrire</a><a class="btn" href="Jules-Koehler-CV-FR.pdf">Télécharger mon CV</a></div></article>
+<footer><span>Les clients ne sont pas nommés.</span><span><a href="mailto:jules@levelups.fr">jules@levelups.fr</a><a href="https://www.linkedin.com/in/jules-koehler">LinkedIn</a><a href="https://github.com/jawsbb">GitHub</a></span></footer>
+</main></body></html>
